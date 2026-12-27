@@ -6,12 +6,11 @@
 
 Gratis, en el navegador de tu ordenador o descargado, con teclado, ratón o mando.
 
-### [▶ Jugar ahora en el navegador](https://eldorga.github.io/Godshatter/)
+<a href="https://eldorga.github.io/Godshatter/"><img src="media/boton_jugar.png" alt="Jugar en el navegador"></a>
 
-[![Jugar](https://img.shields.io/badge/jugar-web-ffc83d?style=for-the-badge&labelColor=120c24)](https://eldorga.github.io/Godshatter/)
-[![Descargas](https://img.shields.io/badge/descargas-Windows%20·%20macOS%20·%20Linux-3fb3b8?style=for-the-badge&labelColor=120c24)](https://github.com/eldorga/Godshatter/releases/latest)
-[![Versión](https://img.shields.io/github/v/release/eldorga/Godshatter?label=versión&color=c47f2c&style=for-the-badge&labelColor=120c24)](https://github.com/eldorga/Godshatter/releases)
-![Unity](https://img.shields.io/badge/Unity-6-8450d8?style=for-the-badge&labelColor=120c24)
+<a href="https://github.com/eldorga/Godshatter/releases/download/v1.0/Godshatter-1.0-Windows.zip"><img src="media/boton_windows.png" alt="Descargar para Windows"></a>
+<a href="https://github.com/eldorga/Godshatter/releases/download/v1.0/Godshatter-1.0-macOS.zip"><img src="media/boton_macos.png" alt="Descargar para macOS"></a>
+<a href="https://github.com/eldorga/Godshatter/releases/download/v1.0/Godshatter-1.0-Linux.tar.gz"><img src="media/boton_linux.png" alt="Descargar para Linux"></a>
 
 ![Portada de Godshatter](media/portada.png)
 
