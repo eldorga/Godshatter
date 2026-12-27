@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Godshatter: juega gratis en el navegador</title>
+<meta name="description" content="Supervivencia de hordas en pixel art. Cinco arenas mitológicas, cinco jefes y los restos de los dioses. Gratis, en el navegador de tu ordenador.">
+<meta property="og:title" content="Godshatter">
+<meta property="og:description" content="Supervivencia de hordas en pixel art. Cinco arenas mitológicas, cinco jefes y los restos de los dioses.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eldorga.github.io/Godshatter/">
+<meta property="og:image" content="https://eldorga.github.io/Godshatter/TemplateData/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120c24">
+<link rel="icon" href="TemplateData/icon.png">
+<style>
+@font-face { font-family: Alagard; src: url(TemplateData/Alagard-Regular.otf); font-display: block; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #120c24; color: #f8f3e8; font: 24px/1.35 Alagard, serif; overflow: hidden; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; image-rendering: pixelated; }
+#cover { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px;
+  text-align: center; background: #120c24 url(TemplateData/cover.png) center / cover; image-rendering: pixelated; transition: opacity .5s; }
+#cover::before { content: ""; position: absolute; inset: 0; background: #120c24; opacity: .62; }
+#cover > * { position: relative; }
+#cover.gone { opacity: 0; pointer-events: none; }
+#logo { width: min(720px, 86vw); image-rendering: pixelated; }
+#bar { width: min(480px, 80vw); height: 20px; padding: 4px; border: 2px solid #c47f2c; background: #141d3c; }
+#fill { height: 100%; width: 0; background: #ffc83d; }
+p { margin: 0; max-width: 34em; }
+a { color: #ffc83d; }
+small { font-size: 18px; color: #b0cce6; }
+.button { font: inherit; color: #fff1ae; background: #8f3b1b; border: 2px solid #e0a03c; padding: 10px 28px; cursor: pointer; text-decoration: none; }
+.button:hover, .button:focus-visible { background: #b04c22; }
+#whole { position: fixed; left: 12px; bottom: 12px; font-size: 18px; padding: 6px 14px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+#whole.seen { opacity: .9; pointer-events: auto; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1" aria-label="Godshatter"></canvas>
+<button id="whole" class="button" type="button">Pantalla completa</button>
+<main id="cover">
+  <img id="logo" src="TemplateData/logo.png" alt="Godshatter">
+  <div id="bar" role="progressbar" aria-label="Cargando" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+  <p id="said">Cargando el juego. La primera vez tarda un poco más.</p>
+  <button id="anyway" class="button" type="button" hidden>Probar de todos modos</button>
+  <small>WASD, flechas o mando para moverte. Tus armas atacan solas. Esc o P para la pausa.<br>
+  <a href="https://github.com/eldorga/Godshatter/releases/latest">Descargar para Windows, macOS y Linux</a></small>
+</main>
+<script>
+const at = id => document.getElementById(id);
+const canvas = at("unity-canvas"), whole = at("whole");
+
+// The game draws its pixels twice as big from 1280 by 720 on. In a smaller window it is drawn at that size and shrunk.
+function density() {
+  const own = window.devicePixelRatio || 1;
+  const least = Math.max(1280 / innerWidth, 720 / innerHeight);
+  canvas.style.imageRendering = least > own ? "auto" : "pixelated";
+  return Math.max(own, least);
+}
+
+function load() {
+  at("bar").hidden = false;
+  at("anyway").hidden = true;
+  at("said").textContent = "Cargando el juego. La primera vez tarda un poco más.";
+  const script = document.createElement("script");
+  script.src = "Build/Web.loader.js";
+  script.onerror = () => failed("no se ha podido descargar");
+  script.onload = () => createUnityInstance(canvas, {
+    arguments: [],
+    dataUrl: "Build/Web.data.unityweb",
+    frameworkUrl: "Build/Web.framework.js.unityweb",
+    codeUrl: "Build/Web.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "Godshatter",
+    productName: "Godshatter",
+    productVersion: "1.0",
+    devicePixelRatio: density(),
+    // What the game writes is kept in this browser without asking for it each time.
+    autoSyncPersistentDataPath: true,
+    showBanner: (message, type) => type === "error" ? failed(message) : console.warn(message)
+  }, done => {
+    at("fill").style.width = 100 * done + "%";
+    at("bar").setAttribute("aria-valuenow", Math.round(100 * done));
+  }).then(start).catch(failed);
+  document.body.append(script);
+}
+
+function start(game) {
+  addEventListener("resize", () => game.Module.devicePixelRatio = density());
+  at("cover").classList.add("gone");
+  canvas.focus();
+  let rest;
+  addEventListener("mousemove", () => {
+    if (document.fullscreenElement) return;
+    whole.classList.add("seen");
+    clearTimeout(rest);
+    rest = setTimeout(() => whole.classList.remove("seen"), 2500);
+  });
+}
+
+function failed(why) {
+  console.error(why);
+  at("cover").classList.remove("gone");
+  at("bar").hidden = true;
+  at("said").textContent = "El juego no ha podido arrancar en este navegador. Prueba con Chrome, Edge o Firefox al día, o descárgalo.";
+}
+
+whole.onclick = async () => {
+  whole.classList.remove("seen");
+  await document.documentElement.requestFullscreen();
+  // Where the browser allows it, Esc stays the pause of the game.
+  navigator.keyboard?.lock?.(["Escape"]).catch(() => {});
+  canvas.focus();
+};
+canvas.addEventListener("pointerdown", () => canvas.focus());
+
+if (matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches) {
+  at("bar").hidden = true;
+  at("said").textContent = "Godshatter se juega con teclado o mando: ábrelo en un ordenador.";
+  at("anyway").hidden = false;
+  at("anyway").onclick = load;
+} else load();
+</script>
+</body>
+</html>
