@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 (2026-12-28)
+
+- The money of the shop is now called drachmas ("dracmas" in Spanish) instead of obols. What you had saved stays the same.
+
 ## 1.2.0 (2026-12-28)
 
 - The game can be played in English: choose it in the settings, under "Idioma (Language)", from the menu or from the pause. Everything changes at once. It still starts in Spanish. The web page that loads the game speaks English too when the browser is not in Spanish.
