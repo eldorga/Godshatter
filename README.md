@@ -16,7 +16,7 @@ Gratis, en el navegador de tu ordenador o descargado, con teclado, ratón o mand
 
 </div>
 
-> *Godshatter is a free 2D pixel-art horde-survival game: five mythological arenas, five bosses, and weapons that evolve with the relics of the gods. Play it in your desktop browser at **https://eldorga.github.io/Godshatter/** or download it for Windows, macOS and Linux from [Releases](https://github.com/eldorga/Godshatter/releases/latest). The game is in Spanish.*
+> *Godshatter is a free 2D pixel-art horde-survival game: five mythological arenas, five bosses, and weapons that evolve with the relics of the gods. Play it in your desktop browser at **https://eldorga.github.io/Godshatter/** or download it for Windows, macOS and Linux from [Releases](https://github.com/eldorga/Godshatter/releases/latest). The game is in Spanish and English: choose it in Ajustes, Idioma (Language).*
 
 ## Qué es
 
