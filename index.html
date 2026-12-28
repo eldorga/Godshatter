@@ -44,11 +44,23 @@ small { font-size: 18px; color: #b0cce6; }
   <div id="bar" role="progressbar" aria-label="Cargando" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
   <p id="said">Cargando el juego. La primera vez tarda un poco más.</p>
   <button id="anyway" class="button" type="button" hidden>Probar de todos modos</button>
-  <small>WASD, flechas o mando para moverte. Tus armas atacan solas. Esc o P para la pausa.<br>
-  <a href="https://github.com/eldorga/Godshatter/releases/latest">Descargar para Windows, macOS y Linux</a></small>
+  <small><span id="how">WASD, flechas o mando para moverte. Tus armas atacan solas. Esc o P para la pausa.</span><br>
+  <a id="get" href="https://github.com/eldorga/Godshatter/releases/latest">Descargar para Windows, macOS y Linux</a></small>
 </main>
 <script>
 const at = id => document.getElementById(id);
+// The page speaks the language of the browser: Spanish as it is written above, English for any other.
+const spanish = /^(es|ca|gl|eu)\b/i.test(navigator.language || "es");
+const say = (es, en) => spanish ? es : en;
+if (!spanish) {
+  document.documentElement.lang = "en";
+  document.title = "Godshatter: play free in your browser";
+  at("whole").textContent = "Full screen";
+  at("bar").setAttribute("aria-label", "Loading");
+  at("anyway").textContent = "Try anyway";
+  at("how").textContent = "WASD, arrows or gamepad to move. Your weapons attack on their own. Esc or P to pause.";
+  at("get").textContent = "Download for Windows, macOS and Linux";
+}
 const canvas = at("unity-canvas"), whole = at("whole");
 
 // The game draws its pixels twice as big from 1280 by 720 on. In a smaller window it is drawn at that size and shrunk.
@@ -62,7 +74,7 @@ function density() {
 function load() {
   at("bar").hidden = false;
   at("anyway").hidden = true;
-  at("said").textContent = "Cargando el juego. La primera vez tarda un poco más.";
+  at("said").textContent = say("Cargando el juego. La primera vez tarda un poco más.", "Loading the game. The first time takes a little longer.");
   const script = document.createElement("script");
   script.src = "Build/Web.loader.js";
   script.onerror = () => failed("no se ha podido descargar");
@@ -74,7 +86,7 @@ function load() {
     streamingAssetsUrl: "StreamingAssets",
     companyName: "Godshatter",
     productName: "Godshatter",
-    productVersion: "1.1.0",
+    productVersion: "1.2.0",
     devicePixelRatio: density(),
     // What the game writes is kept in this browser without asking for it each time.
     autoSyncPersistentDataPath: true,
@@ -103,7 +115,8 @@ function failed(why) {
   console.error(why);
   at("cover").classList.remove("gone");
   at("bar").hidden = true;
-  at("said").textContent = "El juego no ha podido arrancar en este navegador. Prueba con Chrome, Edge o Firefox al día, o descárgalo.";
+  at("said").textContent = say("El juego no ha podido arrancar en este navegador. Prueba con Chrome, Edge o Firefox al día, o descárgalo.",
+    "The game could not start in this browser. Try an up-to-date Chrome, Edge or Firefox, or download it.");
 }
 
 whole.onclick = async () => {
@@ -117,7 +130,7 @@ canvas.addEventListener("pointerdown", () => canvas.focus());
 
 if (matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches) {
   at("bar").hidden = true;
-  at("said").textContent = "Godshatter se juega con teclado o mando: ábrelo en un ordenador.";
+  at("said").textContent = say("Godshatter se juega con teclado o mando: ábrelo en un ordenador.", "Godshatter is played with a keyboard or a gamepad: open it on a computer.");
   at("anyway").hidden = false;
   at("anyway").onclick = load;
 } else load();
