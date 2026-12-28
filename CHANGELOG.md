@@ -1,13 +1,16 @@
-# Cambios
+# Changelog
 
-## 1.0
+## 1.0.1 (2026-12-28)
 
-Primera versión pública.
+- The shader of the characters compiles without warnings on every system. It looks the same.
 
-- Cinco arenas: Grecia, el Norte Helado, Egipto, el Inframundo y el Mundo Roto, con sus enemigos y un jefe tras cada portal.
-- Modos Clásico e Infinito, abiertos desde el principio.
-- Seis héroes y doce armas con sus evoluciones, reliquias, amuletos, cofres por rareza y altares.
-- 40 misiones, tienda, colección y clasificación local.
-- Tres músicas: menú, arenas y jefes.
-- Teclado, ratón y mando. Ajustes de sonido, imagen, lectura, temblor y destellos.
-- Versión para navegador y descargas para Windows, macOS y Linux.
+## 1.0 (2026-12-27)
+
+- Five arenas (Greece, the North, Egypt, the Underworld and the Broken World), each with its enemies and its boss behind a portal.
+- Classic and Endless modes, both open from the start.
+- Six heroes, twelve weapons with their evolutions, relics, items, chests by rarity and altars of the gods.
+- Missions, obols, unlocks, a collection and a local ranking of your own runs.
+- Three soundtracks: menu, arenas and bosses, and an effect for everything that happens.
+- Camera shake and lights for wounds, elites and bosses; both can be turned down or off.
+- Keyboard, mouse and gamepad; text sizes, screen, sound and effects in the settings.
+- Browser version and downloads for Windows, macOS and Linux, with an icon of its own.
