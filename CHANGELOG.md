@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (2026-12-28)
+
+- In the pause, every weapon, relic and amulet explains itself: point at it with the mouse, or go to it with the keys or the gamepad, to read what it does and what it gives you now.
+- The tutorial explains weapons, relics, amulets and evolutions, each the first time you see one. To read it again, turn on "Consejos al jugar" in the settings.
+- The tutorial remembers what you have already read from one run to the next.
+
 ## 1.0.2 (2026-12-28)
 
 - Chests can give every epic and legendary amulet from the first run. Before, a new player could only get one of each, always the same.

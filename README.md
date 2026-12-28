@@ -8,9 +8,9 @@ Gratis, en el navegador de tu ordenador o descargado, con teclado, ratón o mand
 
 <a href="https://eldorga.github.io/Godshatter/"><img src="media/boton_jugar.png" alt="Jugar en el navegador"></a>
 
-<a href="https://github.com/eldorga/Godshatter/releases/download/v1.0.2/Godshatter-1.0.2-Windows.zip"><img src="media/boton_windows.png" alt="Descargar para Windows"></a>
-<a href="https://github.com/eldorga/Godshatter/releases/download/v1.0.2/Godshatter-1.0.2-macOS.zip"><img src="media/boton_macos.png" alt="Descargar para macOS"></a>
-<a href="https://github.com/eldorga/Godshatter/releases/download/v1.0.2/Godshatter-1.0.2-Linux.tar.gz"><img src="media/boton_linux.png" alt="Descargar para Linux"></a>
+<a href="https://github.com/eldorga/Godshatter/releases/download/v1.1.0/Godshatter-1.1.0-Windows.zip"><img src="media/boton_windows.png" alt="Descargar para Windows"></a>
+<a href="https://github.com/eldorga/Godshatter/releases/download/v1.1.0/Godshatter-1.1.0-macOS.zip"><img src="media/boton_macos.png" alt="Descargar para macOS"></a>
+<a href="https://github.com/eldorga/Godshatter/releases/download/v1.1.0/Godshatter-1.1.0-Linux.tar.gz"><img src="media/boton_linux.png" alt="Descargar para Linux"></a>
 
 ![Portada de Godshatter](media/portada.png)
 
