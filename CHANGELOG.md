@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 (2026-12-28)
+
+- Chests can give every epic and legendary amulet from the first run. Before, a new player could only get one of each, always the same.
+- The amulets that go by when a chest opens are now several in every rarity.
+- The six missions that unlocked those amulets give obols instead.
+
 ## 1.0.1 (2026-12-28)
 
 - The shader of the characters compiles without warnings on every system. It looks the same.
