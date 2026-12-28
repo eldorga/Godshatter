@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 (2026-12-28)
+
+- The game can be played in English: choose it in the settings, under "Idioma (Language)", from the menu or from the pause. Everything changes at once. It still starts in Spanish. The web page that loads the game speaks English too when the browser is not in Spanish.
+
 ## 1.1.0 (2026-12-28)
 
 - In the pause, every weapon, relic and amulet explains itself: point at it with the mouse, or go to it with the keys or the gamepad, to read what it does and what it gives you now.
